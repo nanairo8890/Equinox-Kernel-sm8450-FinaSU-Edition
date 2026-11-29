@@ -8,6 +8,35 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.0 (2026-11-29)
+
+O FinaSU passa para a v1.8.0
+Kernel: SELinux hiding via kallsyms, SET_SEPOLICY precisa load_policy, late-load usa init mount ns
+
+**FinaSU v1.8.0**
+- O FinaSU passa da v1.7.1 para a v1.8.0 (`a5d5e2f`, versão 33235), continua em UAPI 6; use o manager do FinaSU v1.8.0
+- Kernel: SELinux hiding resolve símbolos não exportados via kallsyms para maior compatibilidade de kernel
+- Kernel: `SET_SEPOLICY` agora requer permissão SELinux `load_policy`
+- Kernel: Late-load agora muda `ksud` para o namespace de montagem init
+- Manager: controles SUSFS selecionados pelo protocolo compatível do provider e capacidades ABI anunciadas (não mais rótulo Built-In/LKM)
+- Manager: filtro UID prioritário disponível em todos os providers compatíveis que anunciem `CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER`
+- Manager: esquemas redirect UID 0-4 aceitos em ABI auditado; esquemas não suportados rejeitados antes de escrever
+- Manager: AVC spoof reporta estado desconhecido até que seu proc control seja anunciado
+- Manager: seletor de apps protegidas refinado com painel inferior de altura completa, apps salvas primeiro, busca, toggle app sistema, estados claros de carregamento/vazio/erro
+- Manager: contêineres de superfície AMOLED escurecidos mantendo superfícies elevadas distinguíveis
+
+**O que continua igual**
+- NoMount v2.3.1, SUSFS v2.4.0, hooks Tracepoint, BBR, DroidSpaces, o filtro de `/proc/kallsyms` e o instalador
+
+**Verificado**
+- Testado no telefone (POCO F5 Pro, MistOS 5.1 Beta 20261025) depois de gravar no boot_a e reiniciar: o kernel informa a versão 33235, o `ksud` é 1.8.0 com UAPI 6, 0 módulos rejeitados, o SELinux em Enforcing, NoMount 23 (785), o SUSFS v2.4.0 inicializado, e o `dmesg` sem Oops nem panic
+- KMI contra o Equinox limpo: 0 CRCs alterados e 0 símbolos removidos (só `put_pid_ns` é adicionado)
+- CRCs dos módulos do vendor OK (337 do `vendor_boot` e 390 do `vendor_dlkm`) para o MistOS 5.1 Beta 20261025 e as 11 builds mais recentes da Keosh; AOSPA e PenguinOS continuam incompatíveis
+- A compilação não mostra avisos nem erros no código do FinaSU, do SUSFS e do NoMount
+- O filtro de `/proc/kallsyms` não deixa nenhum símbolo do driver que denuncie root
+
+---
+
 ## 2.5.9 (2026-11-27)
 
 O FinaSU passa para a v1.7.1

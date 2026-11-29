@@ -8,6 +8,35 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a LyraVo
 
 ---
 
+## 2.6.0 (2026-11-29)
+
+FinaSU pasa a v1.8.0
+Kernel: SELinux hiding via kallsyms, SET_SEPOLICY necesita load_policy, late-load usa init mount ns
+
+**FinaSU v1.8.0**
+- FinaSU pasa de v1.7.1 a v1.8.0 (`a5d5e2f`, versión 33235), sigue en UAPI 6; usa el manager de FinaSU v1.8.0
+- Kernel: SELinux hiding resuelve símbolos no exportados vía kallsyms para mayor compatibilidad de kernel
+- Kernel: `SET_SEPOLICY` ahora requiere permiso SELinux `load_policy`
+- Kernel: Late-load ahora cambia `ksud` al namespace de montaje init
+- Manager: controles SUSFS seleccionados por protocolo compatible del provider y capacidades ABI anunciadas (ya no etiqueta Built-In/LKM)
+- Manager: filtro UID prioritario disponible en todos los providers compatibles que anuncien `CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER`
+- Manager: esquemas redirect UID 0-4 aceptados en ABI auditado; esquemas no soportados rechazados antes de escribir
+- Manager: AVC spoof reporta estado desconocido hasta que su proc control sea anunciado
+- Manager: selector de apps protegidas refinado con panel inferior de altura completa, apps guardadas primero, búsqueda, toggle app sistema, estados claros de carga/vacío/error
+- Manager: contenedores de superficie AMOLED oscurecidos manteniendo superficies elevadas distinguibles
+
+**Lo que sigue igual**
+- NoMount v2.3.1, SUSFS v2.4.0, hooks Tracepoint, BBR, DroidSpaces, el filtro de `/proc/kallsyms` y el instalador
+
+**Verificado**
+- Probado en el teléfono (POCO F5 Pro, MistOS 5.1 Beta 20261025) tras flashear en boot_a y reiniciar: el kernel reporta la versión 33235, `ksud` es 1.8.0 con UAPI 6, 0 módulos rechazados, SELinux en Enforcing, NoMount 23 (785), SUSFS v2.4.0 inicializado, y `dmesg` sin Oops ni panic
+- KMI contra Equinox limpio: 0 CRC cambiados y 0 símbolos removidos (solo se agrega `put_pid_ns`)
+- CRC de módulos del vendor OK (337 de `vendor_boot` y 390 de `vendor_dlkm`) para MistOS 5.1 Beta 20261025 y las 11 últimas builds de Keosh; AOSPA y PenguinOS siguen incompatibles
+- El build no muestra avisos ni errores en el código de FinaSU, SUSFS y NoMount
+- El filtro de `/proc/kallsyms` no deja ningún símbolo del driver que delate root
+
+---
+
 ## 2.5.9 (2026-11-27)
 
 FinaSU pasa a v1.7.1

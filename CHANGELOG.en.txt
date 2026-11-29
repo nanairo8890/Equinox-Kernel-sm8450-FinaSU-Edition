@@ -8,6 +8,35 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 
 ---
 
+## 2.6.0 (2026-11-29)
+
+FinaSU goes to v1.8.0
+Kernel: SELinux hiding via kallsyms, SET_SEPOLICY needs load_policy, late-load uses init mount ns
+
+**FinaSU v1.8.0**
+- FinaSU goes from v1.7.1 to v1.8.0 (`a5d5e2f`, version 33235), still UAPI 6; use the FinaSU v1.8.0 manager
+- Kernel: SELinux hiding resolves non-exported symbols through kallsyms for wider kernel compatibility
+- Kernel: `SET_SEPOLICY` now requires SELinux `load_policy` permission
+- Kernel: Late-load now switches `ksud` to the init mount namespace
+- Manager: SUSFS controls selected by provider's compatible protocol and advertised ABI capabilities (no longer Built-In/LKM label)
+- Manager: Priority UID filtering available on every compatible provider advertising `CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER`
+- Manager: Redirect UID schemes 0-4 accepted on audited ABI; unsupported schemes rejected before writing
+- Manager: AVC spoof reports unknown state until its proc control is advertised
+- Manager: Protected apps picker refined with full-height bottom sheet, saved apps first, search, system-app toggle, clear loading/empty/error states
+- Manager: AMOLED surface containers darkened while keeping raised surfaces distinguishable
+
+**What stays the same**
+- NoMount v2.3.1, SUSFS v2.4.0, Tracepoint hooks, BBR, DroidSpaces, the `/proc/kallsyms` filter and the installer
+
+**Verified**
+- Tested on the phone (POCO F5 Pro, MistOS 5.1 Beta 20261025) after flashing to boot_a and rebooting: the kernel reports version 33235, `ksud` is 1.8.0 with UAPI 6, 0 modules rejected, SELinux is Enforcing, NoMount 23 (785), SUSFS v2.4.0 is initialized, and `dmesg` shows no Oops or panic
+- KMI against clean Equinox: 0 changed CRCs and 0 removed symbols (only `put_pid_ns` is added)
+- Vendor module CRCs OK (337 from `vendor_boot` and 390 from `vendor_dlkm`) for MistOS 5.1 Beta 20261025 and the 11 latest Keosh builds; AOSPA and PenguinOS are still not compatible
+- The build shows no warnings or errors in the FinaSU, SUSFS and NoMount code
+- The `/proc/kallsyms` filter leaves no driver symbol that reveals root
+
+---
+
 ## 2.5.9 (2026-11-27)
 
 FinaSU goes to v1.7.1
