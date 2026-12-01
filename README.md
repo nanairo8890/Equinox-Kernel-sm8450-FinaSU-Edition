@@ -36,7 +36,7 @@
 |:--|:--|
 | **Version** | `2.6.1` |
 | **Linux** | `5.10.269-Nanairo-FinaSU` |
-| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.6.1 not booted on a phone yet |
+| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.6.1 tested by Karurosu and confirmed working |
 | **FinaSU** | `v1.8.1` (33241), built in · Tracepoint hooks |
 | **SUSFS** | `2.4.0` |
 | **NoMount** | `v2.3.1` built in |
@@ -67,7 +67,7 @@
 - FinaSU updated from `v1.8.0` to `v1.8.1` (33241); use the FinaSU `v1.8.1` manager
 - Kernel: SELinux hiding reworked upstream; this edition keeps using the SUSFS SELinux hooks
 - Manager: SUSFS full-clone kstat restored on compatible integrated kernels; module list reload fixes
-- Vendor module CRCs OK for MistOS 5.2 Stable 20261129; not booted on a phone yet
+- Vendor module CRCs OK for MistOS 5.2 Stable 20261129; thanks to Karurosu for testing 2.6.1 and confirming that it works
 - The installer shows FinaSU v1.8.1 (33241)
 - Same NoMount v2.3.1, SUSFS v2.4.0, KMI and ROM compatibility as 2.6.0
 
@@ -199,7 +199,7 @@ The ZIP keeps the ROM's vendor modules (`vendor_boot` and `vendor_dlkm`), and th
 
 | ROM | ROM kernel | Status |
 |:--|:--|:--|
-| MistOS 5.2 Stable 20261129 | 5.10.269 | Compatible: the CRCs of all 337 `vendor_boot` and 390 `vendor_dlkm` modules match; not booted on a phone with 2.6.1 |
+| MistOS 5.2 Stable 20261129 | 5.10.269 | Compatible: the CRCs of all 337 `vendor_boot` and 390 `vendor_dlkm` modules match |
 | MistOS 5.1 Beta (20261011 to 20261025) | 5.10.269 | Tested on 20261025 (`fastboot boot`); the CRCs of all 337 `vendor_boot` and 390 `vendor_dlkm` modules match |
 | MistOS 5.0 Alpha 20260914 | `5.10.256-gki-gb48a614d5811` | Compatible: the CRCs of all 337 `vendor_boot` and 390 `vendor_dlkm` modules match |
 | Latest builds from Keosh: crDroid 12.12 (20260928), Evolution X 11.11, Infinity-X 3.12 (VANILLA, GAPPS core and extra, 29.09.2026), Lunaris 3.12 (VANILLA and GMS), LineageOS 23.2 (20260929), Axion 2.8 (VANILLA and GMS) | `5.10.269-gki-g1598dc02ea84` | Compatible: the CRCs of all 337 `vendor_boot` and 390 `vendor_dlkm` modules match (checked with r2 and with 2.0) |

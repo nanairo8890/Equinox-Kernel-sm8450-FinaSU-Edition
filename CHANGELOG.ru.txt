@@ -24,7 +24,7 @@ FinaSU обновлён до v1.8.1
 - NoMount v2.3.1, SUSFS v2.4.0, хуки Tracepoint, BBR, DroidSpaces, фильтр `/proc/kallsyms` и установщик
 
 **Проверено**
-- Пока не запускалось на телефоне
+- Спасибо Karurosu за тестирование и подтверждение, что всё работает
 - KMI относительно чистого Equinox: 0 изменённых CRC и 0 удалённых символов (добавлен только `put_pid_ns`)
 - CRC модулей vendor в порядке (337 из `vendor_boot` и 390 из `vendor_dlkm`) для MistOS 5.2 Stable 20261129 и MistOS 5.1 Beta 20261025, а также для 11 последних сборок от Keosh; AOSPA и PenguinOS по-прежнему несовместимы
 - Сборка не выдаёт предупреждений и ошибок в коде FinaSU, SUSFS и NoMount

@@ -24,7 +24,7 @@ SELinux hiding rework upstream, SUSFS full clone and module list fixes in the ma
 - NoMount v2.3.1, SUSFS v2.4.0, Tracepoint hooks, BBR, DroidSpaces, the `/proc/kallsyms` filter and the installer
 
 **Verified**
-- Not booted on a phone yet
+- Thanks to Karurosu for testing it and confirming that it works
 - KMI against clean Equinox: 0 changed CRCs and 0 removed symbols (only `put_pid_ns` is added)
 - Vendor module CRCs OK (337 from `vendor_boot` and 390 from `vendor_dlkm`) for MistOS 5.2 Stable 20261129 and MistOS 5.1 Beta 20261025, and for the 11 latest Keosh builds; AOSPA and PenguinOS are still not compatible
 - The build shows no warnings or errors in the FinaSU, SUSFS and NoMount code
