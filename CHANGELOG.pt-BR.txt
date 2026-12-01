@@ -8,6 +8,30 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.1 (2026-11-30)
+
+O FinaSU passa para a v1.8.1
+Mudanças upstream no SELinux hiding, correções do SUSFS full clone e da lista de módulos no manager
+
+**FinaSU v1.8.1**
+- O FinaSU passa da v1.8.0 para a v1.8.1 (`652b7bc`, versão 33241); use o manager do FinaSU v1.8.1
+- Kernel: SELinux hiding refeito; kernels com SUSFS que mantêm as entradas nativas do SELinux podem usar de novo o fallback em tempo de execução, e integrações parciais aparecem como não suportadas. Esta edição continua usando os hooks SELinux do SUSFS
+- Kernel: importa o namespace VFS do Android GKI para Linux 6.18 ou mais novo (não afeta o 5.10)
+- Manager e `ksud`: o kstat full clone do SUSFS volta em kernels integrados que aceitam as flags de clonagem ao adicionar a regra
+- Manager: a lista de módulos recarrega quando a tela é recriada, espera o shell root, e uma falha de carregamento não aparece mais como lista vazia
+
+**O que continua igual**
+- NoMount v2.3.1, SUSFS v2.4.0, hooks Tracepoint, BBR, DroidSpaces, o filtro de `/proc/kallsyms` e o instalador
+
+**Verificado**
+- Ainda não foi iniciado em um telefone
+- KMI contra o Equinox limpo: 0 CRCs alterados e 0 símbolos removidos (só `put_pid_ns` é adicionado)
+- CRCs dos módulos do vendor OK (337 do `vendor_boot` e 390 do `vendor_dlkm`) para o MistOS 5.2 Stable 20261129 e o MistOS 5.1 Beta 20261025, e para as 11 builds mais recentes da Keosh; AOSPA e PenguinOS continuam incompatíveis
+- A compilação não mostra avisos nem erros no código do FinaSU, do SUSFS e do NoMount
+- O filtro de `/proc/kallsyms` não deixa nenhum símbolo do driver que denuncie root
+
+---
+
 ## 2.6.0 (2026-11-29)
 
 O FinaSU passa para a v1.8.0
