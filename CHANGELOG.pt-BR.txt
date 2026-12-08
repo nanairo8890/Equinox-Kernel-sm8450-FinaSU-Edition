@@ -8,6 +8,22 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.3 (2026-12-08)
+
+- FinaSU atualizado de v1.8.3 para v1.8.4 (`28e15fd`, versão 33261); use o manager do FinaSU v1.8.4
+- A parte de kernel do FinaSU não mudou: as novidades estão no manager e no ksud
+- O ksud bloqueia a instalação de módulos no modo de segurança
+- Manager: documentação de módulos nativa, busca em mais telas, rótulos de modo personalizáveis na tela inicial, não fecha mais com uma URL de repositório malformada
+- Mesmos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Ainda não foi iniciado em um aparelho
+- CRC dos módulos do vendor OK para a Lunaris 3.12 (337 de `vendor_boot` e 390 de `vendor_dlkm`)
+- Mesma tabela de símbolos exportados da 2.6.2 (0 alterados, removidos ou adicionados), então a compatibilidade com ROMs é a mesma
+- Compilado com AOSP clang r614150
+
+---
+
 ## 2.6.2 (2026-12-08)
 
 - FinaSU atualizado de v1.8.1 para v1.8.3 (`562c771`, versão 33245); use o manager do FinaSU v1.8.3
