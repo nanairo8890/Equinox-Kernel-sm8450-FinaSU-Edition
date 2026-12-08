@@ -723,6 +723,8 @@ static int s_show(struct seq_file *m, void *p)
 			susfs_starts_with(iter->name, "nm_") ||
 			susfs_starts_with(iter->name, "__initcall__kmod_nomount") ||
 			susfs_starts_with(iter->name, "__initstub__kmod_nomount") ||
+			susfs_starts_with(iter->name, "__initcall__kmod_susfs") ||
+			susfs_starts_with(iter->name, "__initstub__kmod_susfs") ||
 			susfs_starts_with(iter->name, "dummy_key_") ||
 			susfs_starts_with(iter->name, "apply_kernelsu") ||
 			susfs_starts_with(iter->name, "handle_sepolicy") ||
@@ -783,6 +785,8 @@ static int s_show(struct seq_file *m, void *p)
 			susfs_starts_with(iter->name, "do_set_uts_view_config") ||
 			susfs_starts_with(iter->name, "do_report_event") ||
 			susfs_starts_with(iter->name, "do_check_safemode") ||
+			susfs_starts_with(iter->name, "do_check_fastbootd") ||
+			susfs_starts_with(iter->name, "volumeup_pressed_count") ||
 			susfs_starts_with(iter->name, "do_disable_escape_to_root") ||
 			susfs_starts_with(iter->name, "do_nuke_ext4_sysfs") ||
 			susfs_starts_with(iter->name, "nuke_ext4_sysfs") ||

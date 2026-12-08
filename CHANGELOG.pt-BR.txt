@@ -8,6 +8,22 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.2 (2026-12-08)
+
+- FinaSU atualizado de v1.8.1 para v1.8.3 (`562c771`, versão 33245); use o manager do FinaSU v1.8.3
+- Novo resgate no kernel: apertar volume para cima três vezes durante a inicialização pede o fastbootd
+- O hook execve do ksud é desativado no modo late-load (não afeta este kernel integrado)
+- O filtro de `/proc/kallsyms` também oculta os símbolos de inicialização do SUSFS e os dois símbolos novos do resgate
+- Mesmos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Ainda não foi iniciado em um aparelho
+- CRC dos módulos do vendor OK para a Lunaris 3.12 (337 de `vendor_boot` e 390 de `vendor_dlkm`)
+- Mesma tabela de símbolos exportados da 2.6.1 (0 alterados, removidos ou adicionados), então a compatibilidade com ROMs é a mesma
+- Compilado com AOSP clang r614150
+
+---
+
 ## 2.6.1 (2026-11-30)
 
 O FinaSU passa para a v1.8.1
