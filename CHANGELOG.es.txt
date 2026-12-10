@@ -8,6 +8,23 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a LyraVo
 
 ---
 
+## 2.6.5 (2026-12-10)
+
+- FinaSU pasa de v1.8.4 a v2.0.0 (`ca5a410`, versión 33378); usa el manager de FinaSU v2.0.0
+- La parte de kernel de FinaSU no cambió: las novedades están en el manager
+- Manager: interfaz COUI nueva, ahora por defecto, se puede volver a Material en Ajustes, Apariencia
+- Manager: diseño de inicio nuevo por defecto (GridUI) y todas las pantallas de ajustes, módulos, SUSFS y copias de seguridad rehechas en COUI
+- Las descargas ahora tienen un espejo público en GitHub
+- Mismos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Arrancó y se probó en un POCO F5 Pro con MistOS 5.2 Stable (Android 17): el manager de FinaSU v2.0.0 y el root funcionan
+- CRC de módulos del vendor OK con LineageOS 24.0 build 20261206 (337 de `vendor_boot` y 390 de `vendor_dlkm`)
+- Misma tabla de símbolos exportados que la 2.6.3 (0 cambiados, quitados o agregados), así que la compatibilidad con ROMs es la misma
+- Compilado con AOSP clang r614150
+
+---
+
 ## 2.6.3 (2026-12-08)
 
 - FinaSU pasa de v1.8.3 a v1.8.4 (`28e15fd`, versión 33261); usa el manager de FinaSU v1.8.4
