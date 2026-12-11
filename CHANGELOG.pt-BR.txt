@@ -8,6 +8,20 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.6 (2026-12-11)
+
+- FinaSU passa de v2.0.0 para v2.0.2 (`e2be5f0`, versão 33394); use o manager do FinaSU v2.0.2
+- Parte de kernel do FinaSU: novos snapshots da política de UID e avisos de mudança (lista de permitidos, política de UID, observador de pacotes e acompanhamento do manager)
+- Manager: mudanças de interface da v2.0.1 e v2.0.2
+- Mesmos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Compilado com AOSP clang r614150
+- Tabela de símbolos exportados comparada com a 2.6.5 e CRCs dos módulos do vendor conferidos com a ROM (o resultado está na página da release)
+- Ainda não iniciou em um celular
+
+---
+
 ## 2.6.5 (2026-12-10)
 
 - FinaSU atualizado de v1.8.4 para v2.0.0 (`ca5a410`, versão 33378); use o manager do FinaSU v2.0.0
