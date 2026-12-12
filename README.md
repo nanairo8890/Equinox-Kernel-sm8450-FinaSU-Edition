@@ -36,7 +36,7 @@
 |:--|:--|
 | **Version** | `2.6.6` |
 | **Linux** | `5.10.269-Nanairo-FinaSU` |
-| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.6.6 not booted on a phone yet; 2.6.5 booted on a POCO F5 Pro with MistOS 5.2 |
+| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.6.6 and 2.6.5 booted on a POCO F5 Pro with MistOS 5.2 |
 | **FinaSU** | `v2.0.2` (33394), built in · Tracepoint hooks |
 | **SUSFS** | `2.4.0` |
 | **NoMount** | `v2.3.1` built in |

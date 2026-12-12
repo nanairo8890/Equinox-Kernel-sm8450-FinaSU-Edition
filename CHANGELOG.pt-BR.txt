@@ -18,7 +18,7 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 **Verificado**
 - Compilado com AOSP clang r614150
 - Tabela de símbolos exportados comparada com a 2.6.5 e CRCs dos módulos do vendor conferidos com a ROM (o resultado está na página da release)
-- Ainda não iniciou em um celular
+- Iniciado e testado em um POCO F5 Pro com MistOS 5.2 Stable (Android 17): o manager do FinaSU v2.0.2 e o root funcionam
 
 ---
 

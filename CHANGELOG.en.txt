@@ -18,7 +18,7 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 **Verified**
 - Built with AOSP clang r614150
 - Exported symbol table checked against 2.6.5 and vendor module CRCs checked against the ROM (see the release page for the result)
-- Not booted on a phone yet
+- Booted and tested on a POCO F5 Pro with MistOS 5.2 Stable (Android 17): FinaSU v2.0.2 manager and root work
 
 ---
 
