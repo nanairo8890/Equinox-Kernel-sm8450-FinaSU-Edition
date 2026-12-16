@@ -8,6 +8,21 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.6.9 (2026-12-16)
+
+- FinaSU atualizado da v2.0.4 para a v2.0.6 (`2021267`, versão 33434); use o manager do FinaSU v2.0.6
+- Kernel: versão do manager dinâmico ajustável por app (`ksud dynamic compat <uid>`, "Compatibilidade de versão" no perfil do app), e as marcas de syscall do ksu ficam separadas da marca do tracepoint (vindo do upstream). UAPI continua em 7
+- ksud: a contagem de boots da recuperação de falhas é zerada no reinício suave
+- Manager: skin Material por padrão, barra de busca COUI mais fluida
+- Mesmos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Compilado com AOSP clang r614150
+- Tabela de símbolos exportados comparada com a 2.6.8 (o resultado está na página da release)
+- Ainda não iniciou em um celular
+
+---
+
 ## 2.6.8 (2026-12-13)
 
 - FinaSU atualizado da v2.0.3 para a v2.0.4 (`b6e1ce7`, versão 33428); use o manager do FinaSU v2.0.4
