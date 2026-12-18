@@ -8,6 +8,14 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a LyraVo
 
 ---
 
+## 2.7.0 (2026-12-17)
+
+- NoMount pasa de v2.3.1 a v2.4.0 (`950d2ca`, versión del driver 24, conteo 875)
+- NoMount v2.4.0: lotes de payload multipágina negociados con el userspace, filtro `--mod` en `rule list`, `module load/unload --all`, recorrido de módulos y payloads de reglas más rápidos, nodos sysfs quitados al cargar y restaurados al descargar
+- Los cambios de la edición se mantienen encima: los procesos a los que el driver de root/SUSFS les desmontó los módulos ven el sistema de archivos original, y no hay `/sys/module/nomount/version` cuando va integrado
+- SUSFS actualizado a la última v2.4.0 de `gki-android12-5.10` (`cfa08c38`): filtro por uid de sus_path, refactor de selinux_hide y nuevos helpers de contexto a sid; se mantienen la ocultación de `/proc/kallsyms` y los añadidos de selinux_hide de la edición
+- Mismos FinaSU v2.0.6, BBR, DroidSpaces e instalador
+
 ## 2.6.9 (2026-12-16)
 
 - FinaSU pasa de v2.0.4 a v2.0.6 (`2021267`, versión 33434); usa el manager de FinaSU v2.0.6

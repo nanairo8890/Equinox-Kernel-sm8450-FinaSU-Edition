@@ -19,7 +19,7 @@
 > - **[FinaSU](https://github.com/LyraVoid/FinaSU)** by LyraVoid (a fork of [KernelSU](https://github.com/tiann/KernelSU)) instead of KernelSU-Next, as the `KernelSU/` submodule at `2021267` (`v2.0.6`, version 33434), built into the kernel with FinaSU's default Tracepoint hook backend. Use the **official FinaSU manager** (`FinaSU_v2.0.6_33434-release.apk`, package `me.yuki.fina`): the kernel trusts that manager's signing certificate in FinaSU's release trust slot, and other KernelSU-family managers are recognized but never granted. FinaSU uses UAPI 6.
 > - **SUSFS v2.4.0** from [simonpunk's](https://gitlab.com/simonpunk/susfs4ksu) `gki-android12-5.10` branch, through FinaSU's SUSFS support. FinaSU v1.6.0 and later register the SELinux types and rules KernelSU injects as SUSFS hidden entries themselves, so SELinux queries from apps do not see them.
 > - **BBR** as the default TCP congestion control.
-> - **[NoMount](https://github.com/maxsteeel/nomount) v2.3.1** by maxsteeel built in (`fs/nomount`), which includes deref3046's fix. FinaSU detects the built-in driver and uses it as the **NoMount** mount backend, so **no metamodule is needed** (choose NoMount in the manager; remove the NoMount metamodule if installed). Processes that FinaSU/SUSFS umount modules for see the stock filesystem, and NoMount is hidden from `/sys/module` and `/proc/kallsyms`.
+> - **[NoMount](https://github.com/maxsteeel/nomount) v2.4.0** by maxsteeel built in (`fs/nomount`), which includes deref3046's fix. FinaSU detects the built-in driver and uses it as the **NoMount** mount backend, so **no metamodule is needed** (choose NoMount in the manager; remove the NoMount metamodule if installed). Processes that FinaSU/SUSFS umount modules for see the stock filesystem, and NoMount is hidden from `/sys/module` and `/proc/kallsyms`.
 > - **Extra `/proc/kallsyms` hiding** (r2, extended in 1.8): FinaSU exports many driver symbols whose names do not start with the usual KernelSU/SUSFS prefixes, so SUSFS's filter left them visible. The filter now also hides those, each one checked against a clean Equinox build; the prefixes added in 1.8 were also checked against the vendor modules of MistOS 20261025 and Infinity-X 4.1, so only FinaSU's own symbols are hidden.
 >
 > Everything else, DroidSpaces included, is LF52406's work, described below. The official Equinox
@@ -34,12 +34,12 @@
 
 | Component | Current |
 |:--|:--|
-| **Version** | `2.6.9` |
+| **Version** | `2.7.0` |
 | **Linux** | `5.10.269-Nanairo-FinaSU` |
-| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.6.9, 2.6.8 and 2.6.7 not booted on a phone yet; 2.6.6 and 2.6.5 booted on a POCO F5 Pro with MistOS 5.2 |
+| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.7.0, 2.6.9, 2.6.8 and 2.6.7 not booted on a phone yet; 2.6.6 and 2.6.5 booted on a POCO F5 Pro with MistOS 5.2 |
 | **FinaSU** | `v2.0.6` (33434), built in · Tracepoint hooks |
-| **SUSFS** | `2.4.0` |
-| **NoMount** | `v2.3.1` built in |
+| **SUSFS** | `2.4.0` (`cfa08c38`) |
+| **NoMount** | `v2.4.0` built in |
 | **DroidSpaces** | Supported |
 | **TCP** | BBR default · CUBIC available |
 | **Toolchain** | AOSP Clang `23.0.1` (r614150) |
@@ -61,6 +61,14 @@
 ---
 
 ## Latest Changes
+
+### 2.7.0
+
+- NoMount updated from v2.3.1 to v2.4.0 (`950d2ca`, driver version 24, count 875)
+- NoMount v2.4.0: multipage payload batches negotiated with the userspace, `--mod` filter in `rule list`, `module load/unload --all`, faster module walk and rule payloads, sysfs nodes removed at load and restored at unload
+- The edition changes stay on top of it: processes that the root driver/SUSFS umounted modules for see the stock filesystem, and no `/sys/module/nomount/version` when built in
+- SUSFS updated to the latest v2.4.0 of `gki-android12-5.10` (`cfa08c38`): sus_path uid filter, selinux_hide refactor and new context-to-sid helpers; the edition's `/proc/kallsyms` hiding and selinux_hide additions are kept
+- Same FinaSU v2.0.6, BBR, DroidSpaces and installer
 
 ### 2.6.9
 
