@@ -8,6 +8,15 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a LyraVo
 
 ---
 
+## 2.7.1 (2026-12-20)
+
+- FinaSU pasa de v2.0.6 a v2.1.0 (`4a9b5d6`, versión 33447); usa el manager de FinaSU v2.1.0
+- El driver del kernel de FinaSU no cambió entre v2.0.6 y v2.1.0 (UAPI sigue en 7): lo nuevo está en el manager, ksud y FolkZygisk
+- ksud: se arregló la comprobación de la versión del kernel GKI, y NoMount pasa a v2.4.0 de su lado (acepta drivers v23 y v24)
+- FolkZygisk: sincronizado con ReZygisk
+- Manager: icono y logo nuevos, las etiquetas de la barra inferior se pueden ocultar, un solo estilo de diálogos en todas partes
+- Mismos SUSFS, NoMount v2.4.0, BBR, DroidSpaces e instalador
+
 ## 2.7.0 (2026-12-17)
 
 - NoMount pasa de v2.3.1 a v2.4.0 (`950d2ca`, versión del driver 24, conteo 875)
