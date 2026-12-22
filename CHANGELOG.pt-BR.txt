@@ -8,6 +8,13 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.7.2 (2026-12-21)
+
+- FinaSU atualizado da v2.1.0 para a v2.1.1 (`19ab34b`, versão 33448); use o gerenciador FinaSU v2.1.1
+- Correção urgente do FinaSU: os ioctls de instantâneos de política de UID, notificações de mudança e resgate por fastbootd voltam aos números do KernelSU original; drivers anteriores respondiam `ENOTTY` quando os módulos os usavam
+- Grave o kernel novo, atualizar só o gerenciador não basta (a tela inicial deve mostrar `33448-7`)
+- Mesmos SUSFS, NoMount v2.4.0, BBR, DroidSpaces e instalador
+
 ## 2.7.1 (2026-12-20)
 
 - O FinaSU passa da v2.0.6 para a v2.1.0 (`4a9b5d6`, versão 33447); use o gerenciador do FinaSU v2.1.0

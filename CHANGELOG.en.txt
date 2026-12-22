@@ -8,6 +8,13 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 
 ---
 
+## 2.7.2 (2026-12-21)
+
+- FinaSU updated from v2.1.0 to v2.1.1 (`19ab34b`, version 33448); use the FinaSU v2.1.1 manager
+- Urgent upstream fix: the ioctls for UID policy snapshots, change notifications and the fastbootd rescue are back on the upstream KernelSU numbers; earlier drivers answered `ENOTTY` when modules used them
+- Flash the new kernel, updating only the manager is not enough (the home screen should show `33448-7`)
+- Same SUSFS, NoMount v2.4.0, BBR, DroidSpaces and installer
+
 ## 2.7.1 (2026-12-20)
 
 - FinaSU updated from v2.0.6 to v2.1.0 (`4a9b5d6`, version 33447); use the FinaSU v2.1.0 manager
