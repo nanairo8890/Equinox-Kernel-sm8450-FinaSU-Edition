@@ -400,6 +400,16 @@ __attribute__((hot)) bool susfs_is_inode_sus_path(struct inode *inode)
 	return false;
 }
 
+/*
+ * FinaSU v2.2.0 path hiding (KernelSU/kernel/feature/path_hide.c) calls this for a
+ * directory entry whose inode is not cached. The SUS_PATH flag lives in the cached
+ * inode, so such an entry is never hidden, same as the filldir hooks in fs/readdir.c.
+ */
+bool susfs_is_fuse_dirent_sus_path(struct super_block *sb, u64 ino)
+{
+	return false;
+}
+
 /*****************************************/
 /* sus_path uid filter (bitmap)          */
 /*****************************************/

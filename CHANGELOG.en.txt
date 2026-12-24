@@ -8,6 +8,14 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 
 ---
 
+## 2.7.3 (2026-12-24)
+
+- FinaSU updated from v2.1.1 to v2.2.0 (`708bf72`, version 33457); use the FinaSU v2.2.0 manager
+- New in FinaSU: manager updates from the app itself, a UID filter for SUS paths, time limits for startup scripts, Sui stability fixes and its own page to hide paths; while SUSFS runs, as in this kernel, SUSFS takes priority
+- Added the SUSFS helper that FinaSU v2.2.0 calls when it is built into the kernel; without it the kernel does not link
+- Flash the new kernel together with the new manager (the home screen should show `33457-7`)
+- Same SUSFS, NoMount v2.4.0, BBR, DroidSpaces and installer
+
 ## 2.7.2 (2026-12-21)
 
 - FinaSU updated from v2.1.0 to v2.1.1 (`19ab34b`, version 33448); use the FinaSU v2.1.1 manager
