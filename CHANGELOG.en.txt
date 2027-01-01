@@ -8,6 +8,16 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 
 ---
 
+## 2.7.4 (2027-01-01)
+
+- FinaSU updated from v2.2.0 to v2.3.0 (`34e9932`, version 33493); use the FinaSU v2.3.0 manager
+- New in FinaSU: optional automatic safe mode after two boots that do not finish, advanced options on the install page, NekoZygisk and KriZygisk recognized as Zygisk providers, SU log entries in local time, and fixes for SELinux hide and for reading the SELinux policy after a rule update
+- NoMount updated from v2.4.0 to v2.4.1 (`76dd549`, driver version 24, count 900): reworked and faster directory listing, up-to-date sizes for virtual files, and fixes for overlay, tmpfs and per-UID rules
+- SUSFS updated to the latest fixes of `gki-android12-5.10` (`fecbf96`, still v2.4.0): apps with root permission always see the hidden paths
+- Removed the SUSFS helper added in 2.7.3: FinaSU v2.3.0 leaves path hiding to SUSFS and no longer needs it
+- Flash the new kernel together with the new manager (the home screen should show `33493-7`)
+- Same BBR, DroidSpaces and installer
+
 ## 2.7.3 (2026-12-24)
 
 - FinaSU updated from v2.1.1 to v2.2.0 (`708bf72`, version 33457); use the FinaSU v2.2.0 manager

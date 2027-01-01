@@ -8,6 +8,16 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.7.4 (2027-01-01)
+
+- FinaSU atualizado da v2.2.0 para a v2.3.0 (`34e9932`, versão 33493); use o gerenciador FinaSU v2.3.0
+- Novidades do FinaSU: modo de segurança automático opcional após duas inicializações incompletas, opções avançadas na página de instalação, NekoZygisk e KriZygisk reconhecidos, registro de SU no horário local, e correções ao ocultar o SELinux e ao ler sua política após mudar regras
+- NoMount atualizado da v2.4.0 para a v2.4.1 (`76dd549`, versão do driver 24, contagem 900): listagem de pastas refeita e mais rápida, tamanhos atualizados nos arquivos virtuais, e correções para overlay, tmpfs e regras por UID
+- SUSFS atualizado com as últimas correções de `gki-android12-5.10` (`fecbf96`, ainda v2.4.0): apps com permissão de root sempre veem os caminhos ocultos
+- Removida a função do SUSFS adicionada na 2.7.3: o FinaSU v2.3.0 deixa a ocultação de caminhos para o SUSFS e não precisa mais dela
+- Grave o kernel novo junto com o gerenciador novo (a tela inicial deve mostrar `33493-7`)
+- Mesmos BBR, DroidSpaces e instalador
+
 ## 2.7.3 (2026-12-24)
 
 - FinaSU atualizado da v2.1.1 para a v2.2.0 (`708bf72`, versão 33457); use o gerenciador FinaSU v2.2.0
