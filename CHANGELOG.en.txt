@@ -8,6 +8,13 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or LyraVo
 
 ---
 
+## 2.7.5 (2027-01-01)
+
+- FinaSU updated from v2.3.0 to v2.3.1 (`2348cf0`, version 33499); use the FinaSU v2.3.1 manager
+- Small driver update, mostly for older kernels: here, an app list scan that cannot be queued is no longer run inside the file watcher
+- Flash the new kernel together with the new manager (the home screen should show `33499-7`)
+- Same NoMount v2.4.1, SUSFS v2.4.0, BBR, DroidSpaces and installer
+
 ## 2.7.4 (2027-01-01)
 
 - FinaSU updated from v2.2.0 to v2.3.0 (`34e9932`, version 33493); use the FinaSU v2.3.0 manager

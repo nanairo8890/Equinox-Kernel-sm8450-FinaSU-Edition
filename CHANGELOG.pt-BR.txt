@@ -8,6 +8,13 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem ao L
 
 ---
 
+## 2.7.5 (2027-01-01)
+
+- FinaSU atualizado da v2.3.0 para a v2.3.1 (`2348cf0`, versão 33499); use o gerenciador FinaSU v2.3.1
+- Atualização pequena do driver, voltada sobretudo a kernels antigos: aqui, se a leitura da lista de apps não puder entrar na fila, ela não é mais feita dentro do monitor de arquivos
+- Grave o kernel novo junto com o gerenciador novo (a tela inicial deve mostrar `33499-7`)
+- Mesmos NoMount v2.4.1, SUSFS v2.4.0, BBR, DroidSpaces e instalador
+
 ## 2.7.4 (2027-01-01)
 
 - FinaSU atualizado da v2.2.0 para a v2.3.0 (`34e9932`, versão 33493); use o gerenciador FinaSU v2.3.0

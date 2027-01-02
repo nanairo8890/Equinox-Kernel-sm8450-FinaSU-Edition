@@ -8,6 +8,13 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a LyraVo
 
 ---
 
+## 2.7.5 (2027-01-01)
+
+- FinaSU pasa de v2.3.0 a v2.3.1 (`2348cf0`, versión 33499); usa el manager de FinaSU v2.3.1
+- Cambio pequeño del driver, sobre todo para kernels antiguos: acá, si la lectura de la lista de apps no se puede dejar en cola, ya no se hace dentro del vigilante de archivos
+- Flashea el kernel nuevo junto con el manager nuevo (la pantalla principal debe mostrar `33499-7`)
+- Mismos NoMount v2.4.1, SUSFS v2.4.0, BBR, DroidSpaces e instalador
+
 ## 2.7.4 (2027-01-01)
 
 - FinaSU pasa de v2.2.0 a v2.3.0 (`34e9932`, versión 33493); usa el manager de FinaSU v2.3.0
